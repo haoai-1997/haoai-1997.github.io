@@ -1,5 +1,8 @@
 ### Selected Publications
 
+- **3DV 2027**  
+  Hao Ai, et al., GaU-SLAM: Gaussian-Level Uncertainty Modelling with Feature-Embedded Gaussian Splatting for Robust SLAM in Dynamic Environments.
+
 - **ICLR 2026**  
   Hao Ai, et al., Articulation in Motion: Prior-free Part Mobility Analysis for Articulated Objects By Dynamic-Static Disentanglement.
 
@@ -11,9 +14,6 @@
   
 - **CVPR 2024**  
   Hao Ai, et al., Elite360d: Towards efficient 360 depth estimation via semantic-and distance-aware bi-projection fusion.
-  
-- **ICCV 2023**  
-  Zidong Cao, Hao Ai, et al.,Omnizoomer: Learning to move and zoom in on sphere at high-resolution.
   
 - **CVPR 2023**  
   Hao Ai, et al., Hrdfuse: Monocular 360deg depth estimation by collaboratively learning holistic-with-regional depth distributions.
