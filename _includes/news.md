@@ -1,3 +1,4 @@
+- **2026.11**: GaU-SLAM (*First author*) was accepted to **3DV 2027**.
 - **2026.01**: [AiM](https://openreview.net/pdf?id=mvKM40zDyn) (*First author*) was accepted to **ICLR 2026**.
 - **2025.12**: [ST²360D](https://caozidong.github.io/ST2360D_Depth/) was accepted to **NeurIPS 2025**. Congrats to the co-authors!
 - **2025.06**: [PanDA](https://openaccess.thecvf.com/content/CVPR2025/papers/Cao_PanDA_Towards_Panoramic_Depth_Anything_with_Unlabeled_Panoramas_and_Mobius_CVPR_2025_paper.pdf) was accepted to **CVPR 2025**. Congrats to the co-authors!
