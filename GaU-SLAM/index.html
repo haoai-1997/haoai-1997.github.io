@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b32">
+  <meta name="description" content="GaU-SLAM estimates uncertainty for individual Gaussians to track camera motion and separate static and dynamic content. Project page, paper, and four video comparisons from 3DV 2027.">
+  <title>GaU-SLAM · 3DV 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>GaU-SLAM</a>
+      <nav aria-label="Page sections"><a href="#method">Method</a><a href="#videos">Videos</a><a href="#citation">BibTeX</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="venue">3DV 2027</p>
+          <h1 id="project-title">GaU-SLAM</h1>
+          <p class="subtitle">Gaussian-Level Uncertainty Modelling with Feature-Embedded Gaussian Splatting for Robust SLAM in Dynamic Environments</p>
+          <p class="authors"><span>Hao Ai</span><span>Jianbo Jiao<sup>*</sup></span><span>Ales Leonardis<sup>*</sup></span><span>Eyal Ofek<sup>*†</sup></span></p>
+          <p class="affiliation">University of Birmingham, UK</p>
+          <p class="credits"><sup>*</sup> Equal advice &nbsp; <sup>†</sup> <a href="mailto:e.ofek@bham.ac.uk">Corresponding author</a></p>
+          <div class="actions"><a class="button primary" href="GaU-SLAM.pdf"><span aria-hidden="true">↗</span> Read paper</a><a class="button secondary" href="#videos"><span aria-hidden="true">▷</span> Watch videos</a></div>
+        </div>
+        <figure class="demo">
+          <div class="demo-heading"><span>TUM RGB-D</span><span>Rendering comparison</span></div>
+          <div class="comparison" id="comparison">
+            <img class="image-base" src="tum-static.webp" width="421" height="294" alt="GaU-SLAM static reconstruction of an office with desks, monitors and two empty chairs.">
+            <img class="image-front" src="tum-mixed.webp" width="421" height="294" alt="The same viewpoint rendered with dynamic Gaussians, showing two people seated in the office.">
+            <span class="divider" aria-hidden="true"><span>‹ ›</span></span>
+            <input type="range" id="split" min="0" max="100" value="52" aria-label="Reveal more or less of the static and dynamic rendering" aria-describedby="slider-help">
+          </div>
+          <div class="legend"><span><i></i>Static + dynamic</span><span>Static only<i></i></span></div>
+          <figcaption id="slider-help">Drag the divider to see what the dynamic Gaussians add.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap overview reading" aria-labelledby="abstract-title">
+      <div><h2 id="abstract-title">Abstract</h2></div>
+      <div class="prose">
+        <p>Despite the advances of GS-SLAM, real-world environments pose significant challenges, as dynamic distractors can induce camera drift and degrade tracking robustness. Recent uncertainty-aware approaches mitigate this issue by estimating pixel-level uncertainty and down-weighting unreliable image regions. However, pixel-level uncertainty remains limited by 1) Pixel-to-Gaussian ambiguity: uncertain pixels cannot explicitly localize unreliable Gaussians, allowing distractor-related primitives to remain in the static map; and 2) Observation-bound reasoning: pixel-level uncertainty is estimated and applied within local observation windows, making it difficult to persistently update the reliability of already integrated Gaussians for long-term refinement.</p>
+        <p>To address these issues, we propose GaU-SLAM, which extends uncertainty modelling from pixels to Gaussian primitives by embedding visual features into individual Gaussians. Instead of merely down-weighting uncertain pixel regions, our method directly estimates Gaussian-level uncertainty and introduces a dual-Gaussian mapping with uncertainty-guided static-dynamic disentanglement, enabling more robust camera tracking and cleaner static mapping. By embedding Gaussians into the same feature space as pixels, uncertainty cues can be accumulated for long-term refinement. Experimental results across diverse benchmarks demonstrate that GaU-SLAM achieves consistent improvements over recent state-of-the-art methods in both camera tracking and static mapping.</p>
+      </div>
+    </section>
+    <section id="method" class="method section" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title">Method</h2>
+        <p class="section-intro">A shared estimator links uncertainty in the RGB image to uncertainty in the 3D map.</p>
+        <figure class="pipeline">
+          <a href="method-overview.webp" aria-label="Open the full-resolution GaU-SLAM system diagram"><img src="method-overview.webp" loading="lazy" width="1896" height="793" alt="RGB keyframes feed DINOv2 and monocular depth estimation. A shared uncertainty estimator guides camera tracking and separates static and dynamic Gaussian primitives for rendering."></a>
+          <figcaption><strong>System overview</strong> · Figure 2 from the paper. <a href="method-overview.webp">View full size ↗</a></figcaption>
+        </figure>
+        <div class="method-notes">
+          <article><h3>Camera tracking</h3><p>Monocular depth and per-pixel uncertainty guide dense bundle adjustment, reducing the influence of unreliable correspondences on camera pose.</p></article>
+          <article><h3>Gaussian mapping</h3><p>Each Gaussian carries a learned feature embedding. Its estimated uncertainty assigns it to the static or dynamic set, without predefined object masks.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="videos" class="wrap section videos" aria-labelledby="video-title">
+      <h2 id="video-title">Video results</h2>
+      <p class="section-intro">Compare the input sequence, GaU-SLAM renderings and baseline results on each dataset.</p>
+      <nav class="dataset-nav" aria-label="Jump to dataset"><a href="#tum">TUM RGB-D</a><a href="#dycheck">DyCheck</a><a href="#bonn">Bonn</a><a href="#mocap">MoCap</a></nav>
+      <article class="sequence" id="tum"><header><h3>TUM RGB-D</h3><p>freiburg3_walking_xyz</p></header><video controls playsinline preload="none" poster="tum.jpg" aria-label="TUM RGB-D walking sequence comparison" width="1920" height="1080" src="tum.mp4"></video><a class="direct" href="tum.mp4">Open MP4 ↗</a></article>
+      <article class="sequence" id="dycheck"><header><h3>DyCheck</h3><p>Backpack</p></header><video controls playsinline preload="none" poster="dycheck.jpg" aria-label="DyCheck backpack sequence comparison" width="1920" height="1080" src="dycheck.mp4"></video><a class="direct" href="dycheck.mp4">Open MP4 ↗</a></article>
+      <article class="sequence" id="bonn"><header><h3>Bonn</h3><p>Crowd 2</p></header><video controls playsinline preload="none" poster="bonn.jpg" aria-label="Bonn crowd sequence comparison" width="1920" height="1080" src="bonn.mp4"></video><a class="direct" href="bonn.mp4">Open MP4 ↗</a></article>
+      <article class="sequence" id="mocap"><header><h3>MoCap</h3><p>Person Tracking</p></header><video controls playsinline preload="none" poster="mocap.jpg" aria-label="MoCap person tracking sequence comparison" width="1920" height="1080" src="mocap.mp4"></video><a class="direct" href="mocap.mp4">Open MP4 ↗</a></article>
+    </section>
+    <section id="citation" class="citation section" aria-labelledby="cite-title">
+      <div class="wrap"><div class="cite-head"><h2 id="cite-title">BibTeX</h2><a href="GaU-SLAM.bib" download>Download .bib ↓</a></div>
+      <pre aria-label="BibTeX citation"><code>@inproceedings{ai2027gauslam,
+  title     = {{GaU-SLAM}: Gaussian-Level Uncertainty Modelling with Feature-Embedded Gaussian Splatting for Robust SLAM in Dynamic Environments},
+  author    = {Ai, Hao and Jiao, Jianbo and Leonardis, Ales and Ofek, Eyal},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2027}
+}</code></pre></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>GaU-SLAM · University of Birmingham</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
