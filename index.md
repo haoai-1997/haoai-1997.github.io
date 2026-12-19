@@ -213,7 +213,7 @@ During my current PhD study at the University of Birmingham, I focus more on hum
     </div>
     <span class="timeline-arrow">→</span>
     <div class="research-timeline-item">
-      <a href="https://link.springer.com/article/10.1007/s11263-025-02391-w"><strong>GaU-SLAM</strong></a>
+      <a href="https://haoai-1997.github.io/GaU-SLAM/"><strong>GaU-SLAM</strong></a>
       <span class="research-venue">3DV 2027</span>
     </div>
   </div>
