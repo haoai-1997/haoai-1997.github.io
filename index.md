@@ -80,9 +80,28 @@ I completed my master's degree under the supervision of [Prof. Qingmin Liao](htt
     <i class="ai ai-google-scholar" style="font-size:1.2em; color:#4285F4;"></i>
     <span class="scholar-text">Google Scholar</span>
     <span class="scholar-divider">|</span>
-    <img class="scholar-badge" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhaoai-1997%2Fhaoai-1997.github.io%2Fmain%2Fassets%2Fscholar.json&style=flat&label=&logo=googlescholar&logoColor=4285F4" alt="Citations">
+    <span id="scholar-citations">Citations</span>
   </a>
 </div>
+<script type="application/json" id="scholar-at-build">{% include_relative assets/scholar.json %}</script>
+<script>
+  {
+    const badge = document.getElementById('scholar-citations');
+    function showCitations(data) {
+      if (typeof data.message === 'string' && /^[0-9]+$/.test(data.message)) {
+        badge.textContent = data.message + ' citations';
+      }
+    }
+    showCitations(JSON.parse(document.getElementById('scholar-at-build').textContent));
+    fetch('https://raw.githubusercontent.com/haoai-1997/haoai-1997.github.io/main/assets/scholar.json', { cache: 'no-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error('Citation data unavailable');
+        return response.json();
+      })
+      .then(showCitations)
+      .catch(() => { /* Keep the citation count from the last site build. */ });
+  }
+</script>
 
 <div class="featured-projects">
 <h3>Featured Open-Source Projects</h3>
